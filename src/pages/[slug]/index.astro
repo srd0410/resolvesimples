@@ -43,8 +43,9 @@ const hasProducts = page.products.length > 0;
 const compareGroups = getCompareGroups(picks);
 const mailSubject = encodeURIComponent(`Avisar sobre: ${offer.niche}`);
 
-// JSON-LD Product por item da página — só dados reais já exibidos na tela
-// (preço, nota, nº de avaliações). Sem `availability`/imagem: não temos
+// JSON-LD Product por item da página — só preço. Sem `aggregateRating`: a nota e o
+// nº de avaliações vêm da loja (Amazon/Mercado Livre), não são avaliação nossa.
+// Sem `availability`/imagem: não temos
 // como confirmar estoque em tempo real nem temos URL de imagem própria.
 function toPriceNumber(price: string): number {
   return parseFloat(price.replace(/[^\d,.]/g, '').replace(/\./g, '').replace(',', '.'));
@@ -63,13 +64,6 @@ const productsJsonLd = page.products.length > 0
             url: p.href,
           },
         };
-        if (p.rating && p.reviews) {
-          node.aggregateRating = {
-            '@type': 'AggregateRating',
-            ratingValue: p.rating,
-            reviewCount: p.reviews,
-          };
-        }
         return node;
       }),
     }
