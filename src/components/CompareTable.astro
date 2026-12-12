@@ -24,7 +24,7 @@ const { products, label } = Astro.props;
             <td>{p.rating ? `★ ${p.rating.toFixed(1).replace('.', ',')}` : '—'}</td>
             <td>{p.reviews ? p.reviews.toLocaleString('pt-BR') : '—'}</td>
             <td>
-              <a href={p.href} target="_blank" rel="sponsored noopener" class="btn btn-primary btn-sm">
+              <a href={p.href} target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary btn-sm">
                 Ver oferta
               </a>
             </td>

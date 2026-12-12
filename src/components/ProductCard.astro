@@ -10,7 +10,7 @@ const id = slugifyProduct(product.name);
 // nem abre em nova aba.
 const linkAttrs = isOwn
   ? {}
-  : { target: '_blank', rel: 'sponsored noopener' };
+  : { target: '_blank', rel: 'sponsored nofollow noopener' };
 ---
 <article id={id} class={`product${isDeal ? ' product-deal' : ''}${isOwn ? ' product-own' : ''}`}>
   <div class="product-head">
@@ -41,7 +41,7 @@ const linkAttrs = isOwn
   </a>
 
   {product.alt && (
-    <a class="alt-link" href={product.alt.href} target="_blank" rel="sponsored noopener">
+    <a class="alt-link" href={product.alt.href} target="_blank" rel="sponsored nofollow noopener">
       {product.alt.label}
     </a>
   )}
