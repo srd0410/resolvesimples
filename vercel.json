@@ -18,6 +18,12 @@
       "has": [{ "type": "host", "value": "resolvesimples.com" }],
       "destination": "/en/",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.resolvesimples.com" }],
+      "destination": "/en/",
+      "permanent": false
     }
   ]
 }
