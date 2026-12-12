@@ -27,7 +27,7 @@ const linkAttrs = isOwn
   {product.rating && (
     <p class="rating">
       ★ {product.rating.toFixed(1).replace('.', ',')}
-      {product.reviews && <span> · {product.reviews.toLocaleString('pt-BR')} avaliações</span>}
+      {product.reviews && <span> · {product.reviews.toLocaleString('pt-BR')} avaliações na loja</span>}
     </p>
   )}
   <p class="pitch">{product.pitch}</p>
