@@ -12,7 +12,7 @@ interface Props {
 const { current, allArticles } = Astro.props;
 
 const scored = allArticles
-  .filter((post) => post.slug !== current.slug)
+  .filter((post) => post.id !== current.id)
   .map((post) => {
     const shared = post.data.niches.filter((n) => current.data.niches.includes(n)).length;
     return { post, score: shared };
@@ -28,7 +28,7 @@ const scored = allArticles
     <div class="related-grid">
       {scored.map((post) => (
         <ArticleCard
-          href={`/artigos/${post.slug}/`}
+          href={`/artigos/${post.id}/`}
           title={post.data.title}
           description={post.data.description}
           pubDate={post.data.pubDate}
