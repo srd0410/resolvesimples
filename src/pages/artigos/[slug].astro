@@ -2,19 +2,19 @@
 import Layout from '../../layouts/Layout.astro';
 import OfferCard from '../../components/OfferCard.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { getOffer, SITE } from '../../consts';
 
 export async function getStaticPaths() {
   const allArtigos = await getCollection('artigos', ({ data }) => !data.draft);
   return allArtigos.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post, allArtigos },
   }));
 }
 
 const { post, allArtigos } = Astro.props;
-const { Content, headings } = await post.render();
+const { Content, headings } = await render(post);
 // Sumário montado no servidor a partir dos H2 (o Astro já gera o id de cada título).
 const toc = headings.filter((h) => h.depth === 2);
 const relatedOffers = post.data.niches.map(getOffer).filter(Boolean);
@@ -25,7 +25,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
   timeZone: 'UTC',
 });
 
-const canonicalUrl = new URL(`/artigos/${post.slug}/`, SITE.url).toString();
+const canonicalUrl = new URL(`/artigos/${post.id}/`, SITE.url).toString();
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',

@@ -113,7 +113,7 @@ const steps = [
         <div class="articles-grid">
           {latestArticles.map((post) => (
             <ArticleCard
-              href={`/artigos/${post.slug}/`}
+              href={`/artigos/${post.id}/`}
               title={post.data.title}
               description={post.data.description}
               pubDate={post.data.pubDate}

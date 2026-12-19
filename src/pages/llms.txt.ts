@@ -30,7 +30,7 @@ export async function GET(context: { site?: URL }) {
     lines.push('## Comparativos e artigos');
     lines.push('');
     for (const post of artigos) {
-      lines.push(`- [${post.data.title}](${siteUrl}/artigos/${post.slug}/): ${post.data.description}`);
+      lines.push(`- [${post.data.title}](${siteUrl}/artigos/${post.id}/): ${post.data.description}`);
     }
     lines.push('');
   }

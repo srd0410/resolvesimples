@@ -33,7 +33,7 @@ const allArtigos = (await getCollection('artigos', ({ data }) => !data.draft)).s
         <div class="posts-grid">
           {allArtigos.map((post) => (
             <ArticleCard
-              href={`/artigos/${post.slug}/`}
+              href={`/artigos/${post.id}/`}
               title={post.data.title}
               description={post.data.description}
               pubDate={post.data.pubDate}
